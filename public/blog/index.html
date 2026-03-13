@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — OZON VPN от Iulik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --card-bg: #2d2d2d;
+            --card-border: #404040;
+            --header-bg: #1a1a1a;
+            --footer-bg: #1a1a1a;
+            --blue: #4d8cff;
+            --green: #4ccf9a;
+        }
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --border-color: #f0f0f0;
+            --card-bg: #ffffff;
+            --card-border: #f0f0f0;
+            --header-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --blue: #005bff;
+            --green: #00aa6d;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-decoration: none;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 24px;
+        }
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .nav-menu a:hover {
+            color: var(--blue);
+        }
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .content {
+            padding: 60px 0;
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .blog-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(77, 140, 255, 0.15);
+            border-color: var(--blue);
+        }
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--blue), #7c4dff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        .blog-content {
+            padding: 20px;
+        }
+        .blog-date {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .blog-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .blog-excerpt {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .blog-link {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <a href="/visit/" class="logo">OZON VPN <span style="background: var(--blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-left: 10px;">от Iulik</span></a>
+            <nav class="nav-menu">
+                <a href="/visit/">Главная</a>
+                <a href="/visit/faq">FAQ</a>
+                <a href="/visit/setup/">Настройка</a>
+                <a href="/visit/chat">Чат</a>
+            </nav>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="container">
+            <h1>Новости и обновления</h1>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">🚀</div>
+                    <div class="blog-content">
+                        <div class="blog-date">13 марта 2026</div>
+                        <div class="blog-title">Обновление тарифов</div>
+                        <div class="blog-excerpt">Добавлена поддержка новых протоколов, увеличена скорость на всех тарифах.</div>
+                        <a href="#" class="blog-link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">🔧</div>
+                    <div class="blog-content">
+                        <div class="blog-date">10 марта 2026</div>
+                        <div class="blog-title">Технические работы</div>
+                        <div class="blog-excerpt">Плановое обновление серверного ПО. Время простоя — 15 минут.</div>
+                        <a href="#" class="blog-link">Читать далее →</a>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">🎁</div>
+                    <div class="blog-content">
+                        <div class="blog-date">5 марта 2026</div>
+                        <div class="blog-title">Новогодняя акция</div>
+                        <div class="blog-excerpt">Скидка 30% на годовую подписку до конца марта.</div>
+                        <a href="#" class="blog-link">Читать далее →</a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/visit/" class="back-btn">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024-2026 OZON VPN от Iulik. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+</body>
+</html>

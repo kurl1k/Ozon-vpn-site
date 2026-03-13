@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — OZON VPN от Iulik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --card-bg: #2d2d2d;
+            --card-border: #404040;
+            --header-bg: #1a1a1a;
+            --footer-bg: #1a1a1a;
+            --blue: #4d8cff;
+            --green: #4ccf9a;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --border-color: #f0f0f0;
+            --card-bg: #ffffff;
+            --card-border: #f0f0f0;
+            --header-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --blue: #005bff;
+            --green: #00aa6d;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .nav-menu a:hover {
+            color: var(--blue);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--blue);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .content {
+            padding: 60px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .cabinet-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--card-border);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cabinet-card h1 {
+            margin-bottom: 30px;
+            color: var(--blue);
+        }
+
+        .login-form {
+            text-align: center;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .cabinet-info {
+            display: none;
+        }
+
+        .cabinet-info.active {
+            display: block;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .subscription-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .iulik-badge {
+            background: var(--blue);
+            color: white;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-wrap: wrap;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .cabinet-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <a href="/visit/" class="logo">OZON VPN <span class="iulik-badge">от Iulik</span></a>
+            <nav class="nav-menu">
+                <a href="/visit/">Главная</a>
+                <a href="/visit/faq">FAQ</a>
+                <a href="/visit/setup/">Настройка</a>
+                <a href="/visit/blog/">Новости</a>
+                <a href="/visit/chat">Чат</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="container">
+            <div class="cabinet-card">
+                <div id="cabinetLogin" class="login-form">
+                    <h1>Вход в личный кабинет</h1>
+                    <p>Введите ваш Telegram ID для входа</p>
+                    <input type="text" id="telegramId" placeholder="Telegram ID">
+                    <button class="btn btn-primary" onclick="login()">Войти</button>
+                    <div style="margin-top: 20px;">
+                        <a href="/visit/" class="back-link">← Вернуться на главную</a>
+                    </div>
+                </div>
+                <div id="cabinetInfo" class="cabinet-info">
+                    <h1>Личный кабинет</h1>
+                    <div id="cabinetContent"></div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-secondary" onclick="logout()">Выйти</button>
+                        <a href="/visit/" class="back-link" style="margin-left: 20px;">← На главную</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024-2026 OZON VPN от Iulik. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        async function login() {
+            const telegramId = document.getElementById('telegramId').value.trim();
+            
+            if (!telegramId) {
+                alert('Введите Telegram ID');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/get-user.php?telegramId=${telegramId}`);
+                const data = await response.json();
+                
+                if (data.exists) {
+                    document.getElementById('cabinetLogin').style.display = 'none';
+                    document.getElementById('cabinetInfo').classList.add('active');
+                    
+                    let html = `
+                        <div class="info-row">
+                            <span class="info-label">Telegram ID:</span>
+                            <span class="info-value">${data.user.telegram_id}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Username:</span>
+                            <span class="info-value">${data.user.username || 'не указан'}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Дата регистрации:</span>
+                            <span class="info-value">${data.user.registration_date || 'неизвестно'}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Баланс:</span>
+                            <span class="info-value">${data.user.balance || 0}₽</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Всего потрачено:</span>
+                            <span class="info-value">${data.user.total_spent || 0}₽</span>
+                        </div>
+                        <h3 style="margin: 20px 0 10px;">Активные подписки</h3>
+                    `;
+                    
+                    if (data.subscriptions && data.subscriptions.length > 0) {
+                        data.subscriptions.forEach(sub => {
+                            html += `
+                                <div class="subscription-item">
+                                    <div class="info-row">
+                                        <span class="info-label">Тариф:</span>
+                                        <span class="info-value">${sub.plan_name || 'Неизвестно'}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Действует до:</span>
+                                        <span class="info-value">${sub.expiry_date}</span>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        html += '<p>Нет активных подписок</p>';
+                    }
+                    
+                    document.getElementById('cabinetContent').innerHTML = html;
+                } else {
+                    alert('Пользователь не найден');
+                }
+            } catch (error) {
+                console.error('Error logging in:', error);
+                alert('Ошибка при входе');
+            }
+        }
+
+        function logout() {
+            document.getElementById('cabinetLogin').style.display = 'block';
+            document.getElementById('cabinetInfo').classList.remove('active');
+            document.getElementById('telegramId').value = '';
+        }
+    </script>
+</body>
+</html>

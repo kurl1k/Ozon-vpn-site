@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — OZON VPN от Iulik</title>
+    <style>
+        /* Стили такие же как в surp.html */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --card-bg: #2d2d2d;
+            --card-border: #404040;
+            --header-bg: #1a1a1a;
+            --footer-bg: #1a1a1a;
+            --blue: #4d8cff;
+            --green: #4ccf9a;
+        }
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --border-color: #f0f0f0;
+            --card-bg: #ffffff;
+            --card-border: #f0f0f0;
+            --header-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --blue: #005bff;
+            --green: #00aa6d;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-decoration: none;
+        }
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--blue);
+            color: white;
+            transform: rotate(180deg);
+        }
+        .content {
+            padding: 60px 0;
+        }
+        .content h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .content .last-updated {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .content h2 {
+            font-size: 24px;
+            margin: 40px 0 20px;
+            color: var(--blue);
+        }
+        .content h3 {
+            font-size: 20px;
+            margin: 30px 0 15px;
+        }
+        .content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .content ul, .content ol {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+        .content li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .content .legal-note {
+            background: rgba(77, 140, 255, 0.1);
+            border-left: 4px solid var(--blue);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            filter: brightness(0.9);
+            transform: translateY(-2px);
+        }
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <a href="/visit/" class="logo">OZON VPN <span style="background: var(--blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-left: 10px;">от Iulik</span></a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="container">
+            <h1>Политика конфиденциальности</h1>
+            <div class="last-updated">Последнее обновление: 13 марта 2026 года</div>
+
+            <div class="legal-note">
+                <strong>Соответствие 152-ФЗ:</strong> Настоящая Политика конфиденциальности разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».
+            </div>
+
+            <h2>1. Общие положения</h2>
+            <p><strong>1.1.</strong> Настоящая Политика определяет порядок обработки персональных данных пользователей сервиса OZON VPN (далее — «Сервис») и меры по обеспечению их безопасности.</p>
+            <p><strong>1.2.</strong> Использование Сервиса означает безоговорочное согласие Пользователя с настоящей Политикой.</p>
+
+            <h2>2. Принципы обработки персональных данных</h2>
+            <p>Обработка персональных данных осуществляется на основе следующих принципов:</p>
+            <ul>
+                <li>Законность и справедливая основа;</li>
+                <li>Ограничение обработки достижением конкретных целей;</li>
+                <li>Недопустимость объединения баз данных;</li>
+                <li>Обеспечение точности и достаточности данных;</li>
+                <li>Хранение не дольше, чем этого требуют цели обработки.</li>
+            </ul>
+
+            <h2>3. Какие данные мы НЕ собираем (No-Logs)</h2>
+            <p><strong>3.1.</strong> В соответствии с политикой «No-Logs», мы НЕ собираем и НЕ храним:</p>
+            <ul>
+                <li>Историю посещений веб-сайтов;</li>
+                <li>Данные о трафике Пользователя;</li>
+                <li>DNS-запросы;</li>
+                <li>Содержимое сообщений и передаваемых файлов;</li>
+                <li>IP-адреса назначения;</li>
+                <li>Временные метки подключений.</li>
+            </ul>
+
+            <h2>4. Какие данные мы собираем</h2>
+            <p><strong>4.1.</strong> Для функционирования Сервиса обрабатываются следующие персональные данные:</p>
+            <ul>
+                <li><strong>Telegram ID</strong> — используется для идентификации Пользователя и связи;</li>
+                <li><strong>Информация о подписке</strong> — дата начала, дата окончания, выбранный тариф;</li>
+                <li><strong>История обращений в поддержку</strong> — для улучшения качества обслуживания.</li>
+            </ul>
+            <p><strong>4.2.</strong> Все собираемые данные необходимы исключительно для исполнения договора (оказания услуг VPN).</p>
+
+            <h2>5. Правовые основания обработки</h2>
+            <p>Обработка персональных данных осуществляется на основании:</p>
+            <ul>
+                <li>ст. 6 Федерального закона № 152-ФЗ «О персональных данных»;</li>
+                <li>Договора (Пользовательского соглашения) с Пользователем;</li>
+                <li>Согласия Пользователя на обработку персональных данных.</li>
+            </ul>
+
+            <h2>6. Цели сбора персональных данных</h2>
+            <ul>
+                <li>Идентификация Пользователя;</li>
+                <li>Предоставление доступа к Сервису;</li>
+                <li>Обработка платежей;</li>
+                <li>Техническая поддержка;</li>
+                <li>Улучшение качества Сервиса.</li>
+            </ul>
+
+            <h2>7. Хранение и защита данных</h2>
+            <p><strong>7.1.</strong> Персональные данные хранятся на защищенном сервере в Европе.</p>
+            <p><strong>7.2.</strong> Срок хранения данных — до момента прекращения использования Сервиса Пользователем, после чего данные удаляются в течение 30 дней.</p>
+            <p><strong>7.3.</strong> Для защиты данных применяются:</p>
+            <ul>
+                <li>Шифрование при передаче (TLS);</li>
+                <li>Ограничение доступа к базам данных;</li>
+                <li>Регулярное обновление программного обеспечения.</li>
+            </ul>
+
+            <h2>8. Передача данных третьим лицам</h2>
+            <p><strong>8.1.</strong> Мы НЕ передаем персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ:</p>
+            <ul>
+                <li>По запросу суда или правоохранительных органов (в соответствии со ст. 14 Федерального закона № 152-ФЗ);</li>
+                <li>Для защиты прав и законных интересов Исполнителя.</li>
+            </ul>
+            <p><strong>8.2.</strong> Трансграничная передача данных осуществляется только в страны, обеспечивающие адекватную защиту прав субъектов персональных данных.</p>
+
+            <h2>9. Права Пользователя</h2>
+            <p>В соответствии со ст. 14 Федерального закона № 152-ФЗ, Пользователь имеет право:</p>
+            <ul>
+                <li>Получить информацию об обработке своих персональных данных;</li>
+                <li>Требовать уточнения, блокирования или уничтожения данных;</li>
+                <li>Отозвать согласие на обработку данных;</li>
+                <li>Обжаловать действия Исполнителя в уполномоченный орган.</li>
+            </ul>
+
+            <h2>10. Реализация прав Пользователя</h2>
+            <p><strong>10.1.</strong> Для реализации своих прав Пользователь направляет запрос через Telegram (@i_u_l_i_k).</p>
+            <p><strong>10.2.</strong> Исполнитель обязан ответить на запрос в течение 10 рабочих дней (ст. 20 152-ФЗ).</p>
+            <p><strong>10.3.</strong> Отзыв согласия на обработку данных влечет невозможность дальнейшего использования Сервиса.</p>
+
+            <h2>11. Использование файлов cookie</h2>
+            <p><strong>11.1.</strong> Сайт использует файлы cookie исключительно для хранения настроек темы (светлая/темная) и локального хранения отзывов.</p>
+            <p><strong>11.2.</strong> Данные cookie не являются персональными данными и не передаются третьим лицам.</p>
+
+            <h2>12. Изменение Политики конфиденциальности</h2>
+            <p><strong>12.1.</strong> Исполнитель имеет право вносить изменения в настоящую Политику.</p>
+            <p><strong>12.2.</strong> Новая редакция Политики вступает в силу с момента ее размещения на Сайте.</p>
+
+            <h2>13. Контактная информация</h2>
+            <p><strong>Ответственный за обработку персональных данных:</strong> Iulik<br>
+            <strong>Контакты для обращений:</strong> @i_u_l_i_k в Telegram</p>
+
+            <a href="/visit/" class="back-btn">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024-2026 OZON VPN от Iulik. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+</body>
+</html>

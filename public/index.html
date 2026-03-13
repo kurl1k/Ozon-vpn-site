@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>OZON VPN — Iulik</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4d8cff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            /* Цвета — легко менять тему */
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #1f1f1f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border: #2a2a2a;
+            --accent: #4d8cff;
+            --accent-glow: rgba(77, 140, 255, 0.3);
+            --success: #4ccf9a;
+            --warning: #ffaa4d;
+            --error: #ff4d4d;
+            --gradient: linear-gradient(135deg, var(--accent), #a64dff);
+            
+            /* Анимации */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Светлая тема */
+        [data-theme="light"] {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+            --accent: #005bff;
+            --accent-glow: rgba(0, 91, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== СОВРЕМЕННЫЙ СКРОЛЛ ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* ===== ХЕДЕР С ЭФФЕКТОМ СТЕКЛА ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+        [data-theme="light"] .header {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* ===== ДЕСКТОПНОЕ МЕНЮ ===== */
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== ДЕЙСТВИЯ В ШАПКЕ ===== */
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            background: var(--accent);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .user-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .user-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+        .user-btn.logged-in {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== МОБИЛЬНОЕ МЕНЮ (ТРИ ТОЧКИ) ===== */
+        .menu-dropdown {
+            position: relative;
+            display: none;
+        }
+        .menu-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .menu-button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .dropdown-content {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 240px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .dropdown-content.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-content a {
+            display: block;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        .dropdown-content a:hover {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding-left: 24px;
+        }
+
+        /* ===== ГЕРОЙ С 3D-ЭФФЕКТОМ ===== */
+        .hero {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        .btn-secondary {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+        .btn-secondary:hover {
+            background: var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            padding: 100px 0;
+        }
+        .section-gray {
+            background: var(--bg-secondary);
+        }
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        /* ===== ГРИДЫ ===== */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        /* ===== КАРТОЧКИ С ЭФФЕКТОМ ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+        }
+        .card:hover::before {
+            opacity: 0.05;
+        }
+        .card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .card.popular {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+        .popular-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ===== ТАРИФЫ ===== */
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        .price small {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        /* ===== ПОДПИСКИ (КАБИНЕТ) ===== */
+        .host-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .host-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .sub-item {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px 0;
+            border-left: 4px solid var(--accent);
+        }
+        .sub-item.trial { border-left-color: var(--success); }
+        .sub-item.gift { border-left-color: var(--warning); }
+        .sub-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .sub-date {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .badge-sm {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        /* ===== МОДАЛКА ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .modal-close:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* ===== ФОРМЫ ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* ===== ТАБЫ ===== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .tab-btn:hover {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding: 60px 0 40px;
+            background: var(--bg-secondary);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* ===== МЕДИА-ЗАПРОСЫ (MOBILE FIRST) ===== */
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .menu-dropdown { display: block; }
+            .hero .container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 40px; }
+            .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .section { padding: 60px 0; }
+            .section-title { font-size: 32px; }
+            .card.popular { transform: scale(1); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; }
+            .tabs { flex-wrap: wrap; }
+            .modal-content { padding: 24px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">OZON VPN <span class="badge">Iulik</span></a>
+            
+            <!-- Десктоп меню -->
+            <nav class="nav-menu">
+                <a href="#server">Сервер</a>
+                <a href="#tariffs">Тарифы</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="/faq">FAQ</a>
+                <a href="/setup">Настройка</a>
+                <a href="/blog">Блог</a>
+                <a href="/chat">Чат</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+                <a class="user-btn" id="userBtn" onclick="openCabinet()">
+                    <span>👤</span>
+                    <span id="userBtnText">Войти</span>
+                </a>
+                
+                <!-- Мобильное меню -->
+                <div class="menu-dropdown">
+                    <button class="menu-button" onclick="toggleMenu()">☰</button>
+                    <div class="dropdown-content" id="mobileMenu">
+                        <a href="#server" onclick="closeMenu()">Сервер</a>
+                        <a href="#tariffs" onclick="closeMenu()">Тарифы</a>
+                        <a href="#reviews" onclick="closeMenu()">Отзывы</a>
+                        <a href="/faq" onclick="closeMenu()">FAQ</a>
+                        <a href="/setup" onclick="closeMenu()">Настройка</a>
+                        <a href="/blog" onclick="closeMenu()">Блог</a>
+                        <a href="/chat" onclick="closeMenu()">Чат</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Герой с 3D-эффектом -->
+        <section class="hero">
+            <div class="container">
+                <div>
+                    <h1>Твой личный безопасный интернет</h1>
+                    <p>Собственный VPN-сервер в Европе. Никаких логов, максимальная скорость. Сделано Iulik с душой.</p>
+                    <div class="btn-group">
+                        <a class="btn btn-primary" onclick="window.open('https://t.me/OzzoonnnVppnn_bot', '_blank')">
+                            🚀 Подключить сейчас
+                        </a>
+                        <a class="btn btn-secondary" onclick="window.open('https://t.me/i_u_l_i_k', '_blank')">
+                            💬 Связаться с Iulik
+                        </a>
+                    </div>
+                    <div style="margin-top: 30px; color: var(--text-secondary);">
+                        ⭐ 4.9 · <span id="reviewCount">0</span> отзывов
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 200px; line-height: 1;" class="float">🛡️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О сервере -->
+        <section class="section section-gray" id="server">
+            <div class="container">
+                <h2 class="section-title">О сервере</h2>
+                <p class="section-desc">Мощное железо, европейская локация, полная безопасность</p>
+                <div class="grid-4">
+                    <div class="card">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🇪🇺</div>
+                        <h3>Локация</h3>
+                        <p style="color: var(--text-secondary);">Европа, низкий пинг для всех</p>
+                    </div>
+                    <div class="card">
+                        <div style="font-size: 48px; margin-bottom: 20px;">⚡</div>
+                        <h3>Железо</h3>
+                        <p style="color: var(--text-secondary);">AMD EPYC, NVMe, 1 Гбит/с</p>
+                    </div>
+                    <div class="card">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🔐</div>
+                        <h3>No-Logs</h3>
+                        <p style="color: var(--text-secondary);">Полная анонимность</p>
+                    </div>
+                    <div class="card">
+                        <div style="font-size: 48px; margin-bottom: 20px;">💪</div>
+                        <h3>99.9%</h3>
+                        <p style="color: var(--text-secondary);">Аптайм, работа 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Тарифы -->
+        <section class="section" id="tariffs">
+            <div class="container">
+                <h2 class="section-title">Тарифы</h2>
+                <p class="section-desc">Выбери подходящий план</p>
+                <div class="grid-4" id="tariffsContainer">
+                    <div style="grid-column: 1/-1; text-align: center;">Загрузка...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="section section-gray" id="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы</h2>
+                <p class="section-desc">Что говорят клиенты</p>
+                
+                <div class="grid-3" id="reviewsContainer">
+                    <!-- JS загрузит -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">OZON VPN</span>
+                    <p style="color: var(--text-secondary);">Твой безопасный интернет от Iulik</p>
+                    <div class="social-links">
+                        <a href="https://t.me/i_u_l_i_k" class="social-link">📱</a>
+                        <a href="https://t.me/OzzoonnnVppnn_bot" class="social-link">🤖</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Документы</h4>
+                    <ul>
+                        <li><a href="/surp">Условия</a></li>
+                        <li><a href="/conf">Политика</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Инфо</h4>
+                    <ul>
+                        <li><a href="/faq">FAQ</a></li>
+                        <li><a href="/setup">Настройка</a></li>
+                        <li><a href="/blog">Блог</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="/chat">Чат</a></li>
+                        <li><a href="https://t.me/i_u_l_i_k">@i_u_l_i_k</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 OZON VPN от Iulik
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модалка кабинета -->
+    <div class="modal" id="cabinetModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeCabinet()">&times;</div>
+            
+            <div id="cabinetLogin" style="display: block;">
+                <h2 style="margin-bottom: 24px;">Вход</h2>
+                <div id="loginAlert" style="display: none; padding: 12px; border-radius: 12px; margin-bottom: 20px;"></div>
+                <div class="form-group">
+                    <label>Telegram ID</label>
+                    <input type="text" id="loginId" class="form-control" placeholder="123456789">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPass" class="form-control" placeholder="••••••">
+                </div>
+                <button class="btn btn-primary" onclick="doLogin()" style="width: 100%;">Войти</button>
+                <button class="btn btn-secondary" onclick="showRegister()" style="width: 100%; margin-top: 10px;">Регистрация</button>
+            </div>
+            
+            <div id="cabinetRegister" style="display: none;">
+                <h2 style="margin-bottom: 24px;">Регистрация</h2>
+                <div id="registerAlert" style="display: none; padding: 12px; border-radius: 12px; margin-bottom: 20px;"></div>
+                <div class="form-group">
+                    <label>Telegram ID</label>
+                    <input type="text" id="regId" class="form-control" placeholder="123456789">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="regPass" class="form-control" placeholder="минимум 6 символов">
+                </div>
+                <div class="form-group">
+                    <label>Повторите</label>
+                    <input type="password" id="regConfirm" class="form-control" placeholder="ещё раз">
+                </div>
+                <button class="btn btn-primary" onclick="doRegister()" style="width: 100%;">Зарегистрироваться</button>
+                <button class="btn btn-secondary" onclick="showLogin()" style="width: 100%; margin-top: 10px;">Назад</button>
+            </div>
+            
+            <div id="cabinetContent" style="display: none;">
+                <h2 style="margin-bottom: 24px;">Личный кабинет</h2>
+                <div id="cabinetAlert" style="display: none; padding: 12px; border-radius: 12px; margin-bottom: 20px;"></div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('profile')">Профиль</button>
+                    <button class="tab-btn" onclick="switchTab('subs')">Подписки</button>
+                    <button class="tab-btn" onclick="switchTab('settings')">Настройки</button>
+                </div>
+                
+                <div id="profileTab" class="tab-pane active">
+                    <div id="profileInfo"></div>
+                </div>
+                
+                <div id="subsTab" class="tab-pane">
+                    <div id="subsList">Загрузка...</div>
+                </div>
+                
+                <div id="settingsTab" class="tab-pane">
+                    <h3>Сменить пароль</h3>
+                    <div class="form-group">
+                        <input type="password" id="oldPass" class="form-control" placeholder="Текущий пароль">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="newPass" class="form-control" placeholder="Новый пароль">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="newPassConfirm" class="form-control" placeholder="Подтвердите">
+                    </div>
+                    <button class="btn btn-primary" onclick="changePass()">Изменить</button>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="logout()" style="width: 100%; margin-top: 20px;">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Весь JS в конце -->
+    <script>
+        // Состояние
+        let currentToken = localStorage.getItem('token');
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        
+        // Инициализация
+        document.body.setAttribute('data-theme', currentTheme);
+        loadTariffs();
+        loadReviews();
+        if (currentToken) checkSession();
+
+        // Тема
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+        }
+
+        // Меню
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('show');
+        }
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.remove('show');
+        }
+        window.onclick = (e) => {
+            if (!e.target.matches('.menu-button')) {
+                document.getElementById('mobileMenu')?.classList.remove('show');
+            }
+        }
+
+        // Загрузка тарифов
+        async function loadTariffs() {
+            try {
+                const res = await fetch('/api/get-plans.php?_=' + Date.now());
+                const plans = await res.json();
+                
+                const grouped = {};
+                plans.forEach(p => { if (!grouped[p.months]) grouped[p.months] = p; });
+                
+                const sorted = Object.values(grouped).sort((a,b) => a.months - b.months);
+                const monthsName = {1:'1 месяц',3:'3 месяца',6:'6 месяцев',12:'12 месяцев'};
+                const popular = 6;
+                
+                document.getElementById('tariffsContainer').innerHTML = sorted.map((p,i) => {
+                    const isPopular = p.months == popular;
+                    return `
+                        <div class="card ${isPopular ? 'popular' : ''}" style="animation-delay: ${i*0.1}s">
+                            ${isPopular ? '<div class="popular-badge">🔥 Хит</div>' : ''}
+                            <h3>${monthsName[p.months]}</h3>
+                            <div class="price">${Math.round(p.price/p.months)}₽ <small>/мес</small></div>
+                            <div style="color: var(--text-secondary); margin-bottom: 20px;">Итого: ${p.price}₽</div>
+                            <button class="btn ${isPopular ? 'btn-primary' : 'btn-secondary'}" style="width:100%" 
+                                    onclick="window.open('https://t.me/OzzoonnnVppnn_bot', '_blank')">
+                                Выбрать
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                document.getElementById('tariffsContainer').innerHTML = '<div style="text-align:center">Ошибка</div>';
+            }
+        }
+
+        // Загрузка отзывов
+        async function loadReviews() {
+            try {
+                const res = await fetch('/api/get-reviews.php?_=' + Date.now());
+                const reviews = await res.json();
+                document.getElementById('reviewCount').textContent = reviews.length;
+                document.getElementById('reviewsContainer').innerHTML = reviews.map(r => `
+                    <div class="card">
+                        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
+                            <div style="width:48px; height:48px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:20px">
+                                ${r.name[0]}
+                            </div>
+                            <div>
+                                <h4>${r.name}</h4>
+                                <div style="color:var(--accent)">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+                            </div>
+                        </div>
+                        <p style="color:var(--text-secondary); font-style:italic">"${r.text}"</p>
+                    </div>
+                `).join('');
+            } catch (e) {}
+        }
+
+        // Кабинет
+        function openCabinet() {
+            document.getElementById('cabinetModal').classList.add('active');
+            if (currentToken) loadCabinet();
+        }
+        function closeCabinet() {
+            document.getElementById('cabinetModal').classList.remove('active');
+        }
+
+        function showLogin() {
+            document.getElementById('cabinetLogin').style.display = 'block';
+            document.getElementById('cabinetRegister').style.display = 'none';
+            document.getElementById('cabinetContent').style.display = 'none';
+        }
+        function showRegister() {
+            document.getElementById('cabinetLogin').style.display = 'none';
+            document.getElementById('cabinetRegister').style.display = 'block';
+        }
+
+        async function checkSession() {
+            try {
+                const res = await fetch(`/api/get-user.php?token=${currentToken}&_=${Date.now()}`);
+                const data = await res.json();
+                if (data.exists) {
+                    document.getElementById('userBtnText').textContent = data.user.username || 'Кабинет';
+                    document.getElementById('userBtn').classList.add('logged-in');
+                } else {
+                    localStorage.removeItem('token');
+                    currentToken = null;
+                }
+            } catch (e) {}
+        }
+
+        async function doLogin() {
+            const id = document.getElementById('loginId').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            if (!id) return showAlert('loginAlert', 'Введите ID');
+            
+            try {
+                const res = await fetch('/api/login.php', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({telegramId: id, password: pass})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    currentToken = data.token;
+                    localStorage.setItem('token', currentToken);
+                    document.getElementById('userBtnText').textContent = 'Кабинет';
+                    document.getElementById('userBtn').classList.add('logged-in');
+                    loadCabinet();
+                } else {
+                    showAlert('loginAlert', data.error === 'user_not_found' ? 'Не найден' : 'Ошибка');
+                }
+            } catch (e) {
+                showAlert('loginAlert', 'Ошибка сети');
+            }
+        }
+
+        async function loadCabinet() {
+            try {
+                const res = await fetch(`/api/get-user.php?token=${currentToken}&_=${Date.now()}`);
+                const data = await res.json();
+                if (data.exists) {
+                    document.getElementById('cabinetLogin').style.display = 'none';
+                    document.getElementById('cabinetRegister').style.display = 'none';
+                    document.getElementById('cabinetContent').style.display = 'block';
+                    
+                    // Профиль
+                    document.getElementById('profileInfo').innerHTML = `
+                        <div class="info-row"><span>ID:</span> <strong>${data.user.telegram_id}</strong></div>
+                        <div class="info-row"><span>Username:</span> <strong>${data.user.username || '-'}</strong></div>
+                        <div class="info-row"><span>Регистрация:</span> <strong>${new Date(data.user.registration_date).toLocaleDateString()}</strong></div>
+                        <div class="info-row"><span>Баланс:</span> <strong>${data.user.balance || 0}₽</strong></div>
+                        <div class="info-row"><span>Потрачено:</span> <strong>${data.user.total_spent || 0}₽</strong></div>
+                    `;
+                    
+                    // Подписки
+                    let subsHtml = '';
+                    if (data.subscriptions_by_host && Object.keys(data.subscriptions_by_host).length) {
+                        for (const [host, subs] of Object.entries(data.subscriptions_by_host)) {
+                            subsHtml += `<div class="host-card"><div class="host-title">🌐 ${host}</div>`;
+                            subs.forEach(s => {
+                                const type = s.display_name === 'Пробный' ? 'trial' : (s.display_name === 'Подарок' ? 'gift' : '');
+                                subsHtml += `
+                                    <div class="sub-item ${type}">
+                                        <div class="sub-name">${s.display_name}</div>
+                                        <div class="sub-date">До: ${new Date(s.expiry_date).toLocaleDateString()}</div>
+                                    </div>
+                                `;
+                            });
+                            subsHtml += '</div>';
+                        }
+                    } else {
+                        subsHtml = '<p>Нет активных подписок</p>';
+                    }
+                    document.getElementById('subsList').innerHTML = subsHtml;
+                }
+            } catch (e) {}
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            if (tab === 'profile') {
+                document.querySelector('.tab-btn').classList.add('active');
+                document.getElementById('profileTab').classList.add('active');
+            } else if (tab === 'subs') {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('subsTab').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[2].classList.add('active');
+                document.getElementById('settingsTab').classList.add('active');
+            }
+        }
+
+        function showAlert(id, msg) {
+            const el = document.getElementById(id);
+            el.style.display = 'block';
+            el.className = 'alert error';
+            el.textContent = msg;
+            setTimeout(() => el.style.display = 'none', 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            currentToken = null;
+            document.getElementById('userBtnText').textContent = 'Войти';
+            document.getElementById('userBtn').classList.remove('logged-in');
+            closeCabinet();
+            showLogin();
+        }
+    </script>
+</body>
+</html>

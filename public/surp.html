@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Условия пользования — OZON VPN от Iulik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --card-bg: #2d2d2d;
+            --card-border: #404040;
+            --header-bg: #1a1a1a;
+            --footer-bg: #1a1a1a;
+            --blue: #4d8cff;
+            --green: #4ccf9a;
+        }
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #111111;
+            --text-secondary: #555555;
+            --border-color: #f0f0f0;
+            --card-bg: #ffffff;
+            --card-border: #f0f0f0;
+            --header-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --blue: #005bff;
+            --green: #00aa6d;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            background: var(--header-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--blue);
+            text-decoration: none;
+        }
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--blue);
+            color: white;
+            transform: rotate(180deg);
+        }
+        .content {
+            padding: 60px 0;
+        }
+        .content h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .content .last-updated {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .content h2 {
+            font-size: 24px;
+            margin: 40px 0 20px;
+            color: var(--blue);
+        }
+        .content h3 {
+            font-size: 20px;
+            margin: 30px 0 15px;
+        }
+        .content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .content ul, .content ol {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+        .content li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .content .legal-note {
+            background: rgba(77, 140, 255, 0.1);
+            border-left: 4px solid var(--blue);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            filter: brightness(0.9);
+            transform: translateY(-2px);
+        }
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <header class="header">
+        <div class="container">
+            <a href="/visit/" class="logo">OZON VPN <span style="background: var(--blue); color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; margin-left: 10px;">от Iulik</span></a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="container">
+            <h1>Пользовательское соглашение</h1>
+            <div class="last-updated">Последнее обновление: 13 марта 2026 года</div>
+
+            <div class="legal-note">
+                <strong>Важно:</strong> Перед использованием сервиса OZON VPN внимательно ознакомьтесь с условиями настоящего Соглашения. Использование сервиса означает полное и безоговорочное согласие Пользователя с настоящим Соглашением.
+            </div>
+
+            <h2>1. Термины и определения</h2>
+            <p><strong>1.1.</strong> Исполнитель — физическое лицо Iulik (далее — «Исполнитель»), предоставляющее доступ к Сервису.</p>
+            <p><strong>1.2.</strong> Пользователь — любое физическое лицо, использующее Сервис.</p>
+            <p><strong>1.3.</strong> Сервис — комплекс услуг по обеспечению защищенного доступа в сеть Интернет под товарным знаком OZON VPN.</p>
+            <p><strong>1.4.</strong> Сайт — совокупность веб-страниц, расположенных по адресу http://ozovp.duckdns.org/visit/.</p>
+
+            <h2>2. Предмет соглашения</h2>
+            <p><strong>2.1.</strong> Исполнитель предоставляет Пользователю доступ к Сервису на условиях платной подписки.</p>
+            <p><strong>2.2.</strong> Сервис включает в себя:</p>
+            <ul>
+                <li>Организацию защищенного VPN-соединения;</li>
+                <li>Обеспечение конфиденциальности передаваемых данных;</li>
+                <li>Техническую поддержку через мессенджер Telegram;</li>
+                <li>Доступ к выделенному серверу.</li>
+            </ul>
+
+            <h2>3. Правовой статус Сервиса</h2>
+            <p><strong>3.1.</strong> Сервис OZON VPN является средством обеспечения информационной безопасности и конфиденциальности Пользователя.</p>
+            <p><strong>3.2.</strong> Исполнитель не несет ответственности за действия Пользователя, совершенные с использованием Сервиса, включая, но не ограничиваясь:</p>
+            <ul>
+                <li>Нарушение авторских и смежных прав;</li>
+                <li>Распространение противоправной информации;</li>
+                <li>Осуществление несанкционированных действий в отношении информационных систем.</li>
+            </ul>
+            <p><strong>3.3.</strong> Пользователь самостоятельно несет ответственность за соблюдение законодательства Российской Федерации и законодательства страны своего фактического нахождения.</p>
+
+            <h2>4. Тарифы и оплата</h2>
+            <p><strong>4.1.</strong> Стоимость услуг устанавливается на Сайте и может изменяться Исполнителем в одностороннем порядке.</p>
+            <p><strong>4.2.</strong> Актуальные тарифы на момент последнего обновления:</p>
+            <ul>
+                <li>Месячная подписка — 100 рублей;</li>
+                <li>Полугодовая подписка — 90 рублей/месяц;</li>
+                <li>Годовая подписка — 80 рублей/месяц.</li>
+            </ul>
+            <p><strong>4.3.</strong> Оплата производится через Telegram-бота @OzzoonnnVppnn_bot.</p>
+            <p><strong>4.4.</strong> Согласно ст. 26.1 Закона РФ «О защите прав потребителей», Пользователь вправе отказаться от услуги в течение 7 дней с момента оплаты при условии, что услуга не была фактически оказана (не было произведено подключений к серверу).</p>
+
+            <h2>5. Права и обязанности сторон</h2>
+            
+            <h3>5.1. Исполнитель обязуется:</h3>
+            <ul>
+                <li>Обеспечить работоспособность Сервиса 24/7;</li>
+                <li>Соблюдать конфиденциальность данных Пользователя;</li>
+                <li>Предоставлять техническую поддержку.</li>
+            </ul>
+
+            <h3>5.2. Исполнитель имеет право:</h3>
+            <ul>
+                <li>Приостановить доступ к Сервису при нарушении условий оплаты;</li>
+                <li>Блокировать доступ при подозрении на использование Сервиса в противоправных целях;</li>
+                <li>Изменять условия Соглашения с уведомлением Пользователей через Сайт.</li>
+            </ul>
+
+            <h3>5.3. Пользователь обязуется:</h3>
+            <ul>
+                <li>Не использовать Сервис для нарушения законодательства РФ;</li>
+                <li>Не осуществлять DDoS-атаки, рассылку спама, взломы;</li>
+                <li>Не распространять экстремистские материалы;</li>
+                <li>Своевременно оплачивать услуги;</li>
+                <li>Не передавать доступ третьим лицам без согласования.</li>
+            </ul>
+
+            <h2>6. Политика конфиденциальности и защита данных</h2>
+            <p><strong>6.1.</strong> Исполнитель придерживается политики «No-Logs» и не собирает информацию о действиях Пользователя в сети.</p>
+            <p><strong>6.2.</strong> В соответствии с Федеральным законом № 152-ФЗ «О персональных данных», Исполнитель обрабатывает только следующие данные:</p>
+            <ul>
+                <li>Telegram ID Пользователя (необходим для идентификации);</li>
+                <li>Информацию об оплате (без привязки к платежным данным);</li>
+                <li>Данные о сроке действия подписки.</li>
+            </ul>
+            <p><strong>6.3.</strong> Указанные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+
+            <h2>7. Ответственность и разрешение споров</h2>
+            <p><strong>7.1.</strong> Исполнитель не гарантирует бесперебойную работу Сервиса и не несет ответственности за убытки Пользователя, связанные с невозможностью использования Сервиса.</p>
+            <p><strong>7.2.</strong> Все споры разрешаются путем переговоров через Telegram (@i_u_l_i_k).</p>
+            <p><strong>7.3.</strong> При недостижении согласия споры подлежат рассмотрению в судебном порядке по месту регистрации Исполнителя (Российская Федерация).</p>
+
+            <h2>8. Порядок расторжения соглашения</h2>
+            <p><strong>8.1.</strong> Пользователь вправе отказаться от Сервиса в любой момент, направив уведомление через Telegram.</p>
+            <p><strong>8.2.</strong> При досрочном расторжении договора по инициативе Пользователя, уплаченные средства возвращаются пропорционально неиспользованному периоду, за вычетом фактически понесенных расходов.</p>
+
+            <h2>9. Заключительные положения</h2>
+            <p><strong>9.1.</strong> Настоящее Соглашение регулируется законодательством Российской Федерации.</p>
+            <p><strong>9.2.</strong> Признание судом какого-либо положения Соглашения недействительным не влечет недействительности остальных положений.</p>
+            <p><strong>9.3.</strong> Все уведомления направляются через Telegram: @i_u_l_i_k</p>
+
+            <h2>10. Реквизиты</h2>
+            <p><strong>Исполнитель:</strong> Физическое лицо Iulik<br>
+            <strong>Контакты:</strong> @i_u_l_i_k в Telegram<br>
+            <strong>Дата публикации:</strong> 13 марта 2026 года</p>
+
+            <a href="/visit/" class="back-btn">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024-2026 OZON VPN от Iulik. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+</body>
+</html>
